@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GatePass Status</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .notification {
+      position: relative;
+      cursor: pointer;
+    }
+    .notification-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+      min-width: 160px;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+<header class="header">
+  <div class="logo">
+    <img src="al.png" alt="Logo" />
+    <a href="UI.html" class="logo-text" style="color: white; text-decoration: none;">AFPOVAI</a>
+  </div>
+
+  <nav class="flex space-x-6 text-white text-sm">
+    <a href="Permits.html" class="hover:underline">New</a>
+    <a href="statusgp.html" class="hover:underline">Status</a>
+ 
+  </nav>
+
+  <div class="flex items-center gap-6 relative">
+    <div class="notification" onclick="alert('No new notifications')" title="Notifications">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+      </svg>
+      <span class="notification-count">0</span>
+    </div>
+
+    <div class="dropdown relative">
+      <button onclick="toggleDropdown()" class="flex items-center text-white text-sm focus:outline-none" id="dropdownButton">
+        <span>Jamie Montenegro</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="dropdownMenu" class="dropdown-menu">
+        <a href="#">Account Settings</a>
+        <a href="hp.html">Logout</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<h2 class="text-center text-xl font-bold mt-10">Gate pass Status</h2>
+
+<div class="form-container flex justify-center mt-10">
+  <div class="form-box bg-white shadow-md p-6 rounded-lg w-full max-w-md">
+    <label for="requestId" class="block text-gray-700 font-semibold mb-2">Enter Gate-pass ID</label>
+    <div class="flex items-center mb-4">
+      <input type="text" id="requestId" class="w-full border border-gray-300 px-4 py-2 rounded-r focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter ID">
+    </div>
+    <button onclick="checkStatus()" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Check Status</button>
+  </div>
+</div>
+
+<div id="statusResult" class="flex justify-center mt-8 hidden">
+  <div class="w-full max-w-2xl">
+    <table class="w-full bg-white shadow-md rounded-lg overflow-hidden">
+      <thead>
+        <tr class="bg-gray-200 text-left text-sm font-semibold text-gray-700">
+          <th class="px-6 py-3">Request ID</th>
+          <th class="px-6 py-3">Request Date</th>
+          <th class="px-6 py-3">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-t text-gray-700 text-sm">
+          <td class="px-6 py-3" id="resId">—</td>
+          <td class="px-6 py-3" id="resDate">—</td>
+          <td class="px-6 py-3">
+            <span id="resStatus" class="px-3 py-1 rounded-full text-white text-xs bg-gray-500">—</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+<script>
+ function checkStatus() {
+  const requestId = document.getElementById('requestId').value.trim();
+  const resultBox = document.getElementById('statusResult');
+
+  if (requestId === "") {
+    alert("Please enter a valid Request ID.");
+    return;
+  }
+
+  // Simulated response data (you can replace this with real fetch or API call)
+  const response = {
+    id: requestId,
+    date: "Feb 19, 2025 01:24 PM",
+    status: "Pending",
+    color: "bg-blue-500"
+  };
+
+  // Fill in the result table
+  document.getElementById("resId").textContent = response.id;
+  document.getElementById("resDate").textContent = response.date;
+
+  const statusEl = document.getElementById("resStatus");
+  statusEl.textContent = response.status;
+  statusEl.className = `px-3 py-1 rounded-full text-white text-xs ${response.color}`;
+
+  resultBox.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>

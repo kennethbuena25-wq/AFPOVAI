@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Permits</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+    .notification {
+      position: relative;
+      cursor: pointer;
+    }
+    .notification svg {
+      width: 20px;
+      height: 20px;
+      color: white;
+    }
+    .notification-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .dropdown button {
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .dropdown svg {
+      margin-left: 5px;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+      min-width: 160px;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Modal styles */
+    .modal-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      font-size: 16px;
+      color: #333;
+    }
+    .modal-content button {
+      margin-top: 20px;
+      padding: 8px 16px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .modal-content button:hover {
+      background-color: #002244;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="al.png" alt="Logo" />
+       <a href="UI.html" class="logo-text" style="color: white; text-decoration: none;">AFPOVAI</a>
+  </div>
+ <!-- New Navigation Links -->
+  <nav class="flex space-x-6 text-white text-sm">
+    <a href="Permits.html" class="hover:underline">New</a>
+    <a href="statusgp.html" class="hover:underline">Status</a>
+  </nav>
+
+
+  
+    <div class="right-section">
+      <div class="notification" onclick="alert('No new notifications')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+        <span class="notification-count">0</span>
+      </div>
+      <div class="dropdown">
+        <button onclick="toggleDropdown()">
+          <span>Jamie Montenegro</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="dropdownMenu" class="dropdown-menu">
+          <a href="#">Account Settings</a>
+          <a href="hp.html">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto p-4">
+    <br>
+    <h1 class="text-center mb-6 font-bold" style="font-size: 25px;">GATE PASS</h1>
+
+    <form id="gatePassForm" class="border-2 border-black p-6 space-y-6 bg-white rounded">
+      <div class="flex flex-col md:flex-row justify-between gap-6">
+        <div class="w-full md:w-1/2">
+          <label class="block font-normal text-base mb-1">PURPOSE :</label>
+          <select id="purposeSelect" class="w-full border border-gray-300 rounded px-2 py-1" name="purpose" onchange="handlePurposeChange()" required>
+            <option value="">Select purpose</option>
+            <option value="movein">Move in</option>
+            <option value="moveout">Move Out</option>
+            <option value="delivery">Delivery</option>
+            <option value="pullout">Pull Out</option>
+          </select>
+
+          <div id="fileUploadSection" class="mt-4 hidden">
+            <label class="block font-normal text-base mb-1">Upload File: Authorization From LotOwner</label>
+            <input type="file" id="authFile" class="border border-gray-300 rounded px-2 py-1 w-full mb-4" />
+            <label class="block font-normal text-base mb-1">Upload File: Valid ID of LotOwner</label>
+            <input type="file" id="idFile" class="border border-gray-300 rounded px-2 py-1 w-full" />
+          </div>
+
+          <div id="deliveryInput" class="mt-4 hidden">
+            <label class="block font-normal text-base mb-1">What kind of delivery?</label>
+            <input type="text" id="deliveryField" class="border border-gray-300 rounded px-2 py-1 w-full" placeholder="Enter delivery type" />
+          </div>
+
+          <div id="pulloutInput" class="mt-4 hidden">
+            <label class="block font-normal text-base mb-1">Input what will you be pulling out:</label>
+            <input type="text" id="pulloutField" class="border border-gray-300 rounded px-2 py-1 w-full" placeholder="Enter item/s to pull out" />
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2 space-y-4 text-base">
+          <div>
+            <label class="block font-normal">DATE :</label>
+            <input type="date" id="dateField" class="border border-gray-300 rounded px-2 py-1 w-full mt-1" required />
+          </div>
+          <div class="flex gap-4">
+            <div class="w-1/2">
+              <label class="block font-normal">Plate Number :</label>
+              <input type="text" id="plateField" class="border border-gray-300 rounded px-2 py-1 w-full mt-1" placeholder="Enter Plate No." required />
+            </div>
+            <div class="w-1/2">
+              <label class="block font-normal">Number of Wheels :</label>
+              <select class="w-full border border-gray-300 rounded px-2 py-1 mt-1" name="wheels" id="wheelsField" required>
+                <option value="">Select</option>
+                <option>2</option>
+                <option>4</option>
+                <option>6</option>
+                <option>10</option>
+                <option>12</option>
+                <option>Mixer</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-base">
+        <div>
+          <label class="block font-normal">Lot Owner Name :</label>
+          <input type="text" id="ownerField" class="border border-gray-300 rounded px-2 py-1 w-full mt-1" placeholder="Enter Lot Owner Name" required />
+        </div>
+        <div>
+          <label class="block font-normal">Name of Requesting :</label>
+          <input type="text" id="requestorField" class="border border-gray-300 rounded px-2 py-1 w-full mt-1" placeholder="Enter Requestor Name" required />
+        </div>
+        <div>
+          <label class="block font-normal">Address :</label>
+          <input type="text" id="addressField" class="border border-gray-300 rounded px-2 py-1 w-full mt-1" placeholder="Enter Address" required />
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="submit" class="border-2 border-black px-4 py-1 text-base font-normal hover:bg-black hover:text-white transition">
+          SUBMIT
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <div id="modal" class="modal-bg">
+    <div class="modal-content">
+      <p>You will be promptly notified via email concerning the status of your request.</p>
+      <button onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById("dropdownMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    window.onclick = function (e) {
+      if (!e.target.closest('.dropdown')) {
+        document.getElementById("dropdownMenu").style.display = "none";
+      }
+    };
+
+    function handlePurposeChange() {
+      const purpose = document.getElementById('purposeSelect').value;
+      document.getElementById('fileUploadSection').classList.add('hidden');
+      document.getElementById('deliveryInput').classList.add('hidden');
+      document.getElementById('pulloutInput').classList.add('hidden');
+
+      if (purpose === 'movein' || purpose === 'moveout') {
+        document.getElementById('fileUploadSection').classList.remove('hidden');
+      } else if (purpose === 'delivery') {
+        document.getElementById('deliveryInput').classList.remove('hidden');
+      } else if (purpose === 'pullout') {
+        document.getElementById('pulloutInput').classList.remove('hidden');
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    document.getElementById('gatePassForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const purpose = document.getElementById('purposeSelect').value;
+      let valid = true;
+
+      function checkRequired(id) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.classList.add('border-red-500');
+          valid = false;
+        } else {
+          el.classList.remove('border-red-500');
+        }
+      }
+
+      checkRequired('purposeSelect');
+      checkRequired('dateField');
+      checkRequired('plateField');
+      checkRequired('wheelsField');
+      checkRequired('ownerField');
+      checkRequired('requestorField');
+      checkRequired('addressField');
+
+      // Conditional validations
+      if (purpose === 'movein' || purpose === 'moveout') {
+        const authFile = document.getElementById('authFile');
+        const idFile = document.getElementById('idFile');
+        if (!authFile.files.length || !idFile.files.length) {
+          alert('Please upload both authorization and valid ID.');
+          valid = false;
+        }
+      } else if (purpose === 'delivery') {
+        const delivery = document.getElementById('deliveryField');
+        if (!delivery.value.trim()) {
+          delivery.classList.add('border-red-500');
+          valid = false;
+        } else {
+          delivery.classList.remove('border-red-500');
+        }
+      } else if (purpose === 'pullout') {
+        const pullout = document.getElementById('pulloutField');
+        if (!pullout.value.trim()) {
+          pullout.classList.add('border-red-500');
+          valid = false;
+        } else {
+          pullout.classList.remove('border-red-500');
+        }
+      }
+
+      if (valid) {
+        document.getElementById('modal').style.display = 'flex';
+      } else {
+        alert('Please fill in all required fields.');
+      }
+    });
+  </script>
+</body>
+</html>

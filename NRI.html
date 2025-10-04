@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+ 
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+     .notification {
+      position: relative;
+      cursor: pointer;
+    }
+    .notification svg {
+      width: 20px;
+      height: 20px;
+      color: white;
+    }
+    .notification-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+   .dropdown button {
+      display: flex;
+      align-items: center;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .dropdown svg {
+      margin-left: 5px;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+      min-width: 160px;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container p1 {
+  text-align: center;
+}
+.container section {
+  margin-top: 30px;
+}
+.container ul {
+  list-style-type: disc;
+  text-align: left;
+  margin: 10px auto;
+  display: inline-block;
+}
+.container button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.add-btn {
+  background-color: #003366;
+  color: white;
+}
+.gate-btn {
+  background-color: #007BFF;
+  color: white;
+}
+
+.announcement {
+  background-color: #ffcc00;
+  color: #000;
+  padding: 10px 20px;
+  font-size: 16px;
+margin-bottom: 30px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.clickable-section h3 {
+  text-align: center;
+}
+
+ .clickable-section {
+  display: block;
+  width: 50%; /* set desired width */
+  padding: 16px;
+  margin: 12px auto; /* center horizontally */
+  border: 1px solid #ccc;
+  text-decoration: none;
+  color: black;
+  background-color: white;
+}
+  .clickable-section:hover {
+    background-color: white;
+  }
+
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="al.png" alt="Logo" />
+      <div class="logo-text">AFPOVAI</div>
+    </div>
+    <div class="right-section">
+      <div class="notification" onclick="alert('No new notifications')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+        <span class="notification-count">0</span>
+      </div>
+      <div class="dropdown">
+        <button onclick="toggleDropdown()">
+          <span>Edren Jay Albao</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-1 w-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="dropdownMenu" class="dropdown-menu">
+          <a href="#">Account Settings</a>
+          <a href="hp.html">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="container">
+
+  <h2>Albao, Edren Jay</h2>
+  <p>
+   Non-Resident <br> 15 Guiho St. Western Bicutan Taguig <br> 09759343843
+  </p>
+
+<div class="announcement">
+  🚨 <strong>Announcement:</strong> Maintenance will occur on May 15, 2025, from 10 PM to 4 AM. Expect brief outages.
+</div>
+
+
+ <a href="vsnr.html" class="clickable-section">
+  <h3>Vehicle Stickers</h3>
+  <!-- Table code here -->
+</a>
+
+<a href="Permits.html" class="clickable-section">
+  <h3>Gate Pass / Permit</h3>
+</a>
+
+<a href="UV.html" class="clickable-section">
+  <h3>Violations</h3>
+  </a>
+
+
+</main>
+
+  <script>
+    function toggleDropdown() {
+      var menu = document.getElementById("dropdownMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    // Optional: close dropdown when clicking outside
+    window.addEventListener("click", function(e) {
+      const dropdown = document.getElementById("dropdownMenu");
+      const button = document.querySelector(".dropdown button");
+      if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

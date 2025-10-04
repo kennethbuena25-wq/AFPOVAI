@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vehicle Sticker Application</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Sidebar -->
+<div class="flex min-h-screen">
+  <aside class="w-55 bg-black text-white shadow-md p-6">
+    <div class="flex items-center mb-8">
+      <img src="al.png" alt="Logo" class="w-8 h-8 mr-2"> <!-- Replace 'logo.png' with your actual logo path -->
+      <br> 
+	<br>
+<br>
+<h2 class="text-2xl font-bold">AFPOVAI</h2>
+    </div>
+<br>
+	<h2><strong>MAIN</strong></h2> <br>
+    <nav class="flex flex-col gap-4">
+      <a href="AD.html" class="hover:text-blue-400">Dashboard</a>
+      <a href="#stickers" class="hover:text-blue-400">Vehicle Pass</a>
+      <a href="vs.html" class="hover:text-blue-400">Vehicle Sticker</a>
+      <a href="#violation" class="hover:text-blue-400">Vehicle Violation</a>
+      <a href="#permits" class="hover:text-blue-400">Permits</a>
+      <a href="#announcements" class="hover:text-blue-400">Announcements</a>
+    </nav>
+<br>
+<br>
+<br>
+
+	<h2><strong>OTHERS</strong></h2> <br>
+    <nav class="flex flex-col gap-4">
+      <a href="#account" class="hover:text-blue-400">Accounts</a>
+      <a href="MD.html" class="hover:text-blue-400">Master Data </a>
+      <a href="vd.html" class="hover:text-blue-400">Vehicle Data </a>
+      <a href="#reports" class="hover:text-blue-400">Reports</a>
+    </nav>
+  </aside>
+
+<!-- Main Content -->
+<main class="flex-1 p-8 space-y-12">
+  <div class="flex justify-between items-center mt-4 px-4 relative">
+
+    <!-- Search section -->
+    <div class="flex items-center space-x-2">
+      <input
+        type="text"
+        placeholder="Search..."
+        class="border border-gray-300 px-4 py-2 rounded w-96 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+      <button class="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 flex items-center space-x-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.75 3.75a7.5 7.5 0 0012.9 12.9z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="relative">
+      <button onclick="toggleDropdown()" class="flex items-center space-x-2 text-gray-800 font-semibold hover:text-blue-600 focus:outline-none">
+        <span>Hi, Jamie Montenegro</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+
+      <div id="dropdownMenu" class="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded shadow-md hidden z-50">
+        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Account Settings</a>
+        <a href="hp.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
+      </div>
+    </div>
+  </div>
+
+
+
+  <h2 class="text-center text-xl font-bold mt-8">Vehicle Sticker Application</h2>
+
+  <div class="container max-w-3xl mx-auto my-6 p-6 bg-white rounded-lg shadow">
+    <form>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-xs text-gray-600 mb-1">Classification <span class="text-red-500">*</span></label>
+          <div class="space-x-4">
+            <label><input type="radio" name="residency" value="Resident" class="residentStatus"> Resident</label>
+            <label><input type="radio" name="residency" value="Non-Resident" class="residentStatus"> Non-Resident</label>
+
+          </div>
+        </div>
+
+        <div>
+          <label for="subCategory" class="block text-xs text-gray-600 mb-1">Sub Category <span class="text-red-500">*</span></label>
+          <select id="subCategory" name="subCategory" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" disabled>
+            <option value="" disabled selected>Select Subcategory</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="pt-6 mt-6 border-t">
+        <legend class="font-semibold text-gray-900 text-sm mb-4">Owner's Information</legend>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label for="ownerType" class="block text-xs text-gray-500 mb-1">Type <span class="text-red-500">*</span></label>
+            <select id="ownerType" name="ownerType" class="w-full border border-gray-300 rounded px-2 py-2 text-sm" required>
+              <option value="" disabled selected>Select</option>
+              <option>Retired</option>
+              <option>Active</option>
+              <option>Affiliate</option>
+              <option>Associate</option>
+              <option>Civillian</option>
+            </select>
+          </div>
+          <div>
+            <label for="fullName" class="block text-xs text-gray-500 mb-1">Full Name <span class="text-red-500">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Full Name" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label for="rank" class="block text-xs text-gray-500 mb-1">Rank (Type 'N/A' if not applicable.) </label>
+            <input type="text" id="rank" name="rank" placeholder="Rank" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <label for="address" class="block text-xs text-gray-500 mb-1">Address <span class="text-red-500">*</span></label>
+            <input type="text" id="address" name="address" placeholder="Address" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" required />
+          </div>
+          <div>
+            <label for="phase" class="block text-xs text-gray-500 mb-1">Phase <span class="text-red-500">*</span></label>
+            <select id="phase" name="phase" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" required>
+              <option value="" disabled selected>Select Phase</option>
+              <option>N/A</option>
+              <option>I</option>
+              <option>II</option>
+              <option>III</option>
+              <option>IV</option>
+              <option>V</option>
+              <option>VI</option>
+              <option>678</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="contactNumber" class="block text-xs text-gray-500 mb-1">Contact Number <span class="text-red-500">*</span></label>
+          <input type="tel" id="contactNumber" name="contactNumber" placeholder="Contact Number" class="w-full border border-gray-300 rounded px-3 py-2 text-sm" required />
+        </div>
+      </fieldset>
+
+<br><br>
+     <fieldset class="pt-4 border-t border-gray-300">
+  <legend class="font-semibold text-gray-900 text-sm mb-4">Vehicle Information</legend>
+
+  <!-- Container for all vehicle info blocks -->
+  <div id="vehicleInfoContainer">
+    <!-- FIRST Vehicle Info Block (No ❌) -->
+    <div class="vehicle-info border border-gray-300 rounded p-4 mb-4">
+      <div class="grid grid-cols-1 sm:grid-cols-6 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-gray-500 mb-1">Request Type <span class="text-red-500">*</span></label>
+          <select name="requestType[]" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900">
+            <option value="New">New</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-gray-500 mb-1">Plate No. <span class="text-red-500">*</span></label>
+          <input type="text" name="plateNo[]" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-gray-500 mb-1">Vehicle Make <span class="text-red-500">*</span></label>
+          <input type="text" name="make[]" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-gray-500 mb-1">Vehicle Color <span class="text-red-500">*</span></label>
+          <input type="text" name="color[]" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900" />
+        </div>
+
+        <div class="sm:col-span-2">
+  <label class="block text-xs text-gray-500 mb-1">
+    Type <span class="text-red-500">*</span>
+  </label>
+  <select name="type[]" required class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900">
+    <option value="" disabled selected>Select Type</option>
+    <option value="Car">Car</option>
+    <option value="Motorcycle">Motorcycle</option>
+  </select>
+</div>
+
+
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-gray-500 mb-1">Vehicle Ownership Type <span class="text-red-500">*</span> </label>
+          <select name="ownershipType[]" class="w-full border border-gray-300 rounded px-3 py-2 text-sm text-gray-900">
+            <option value="" disabled selected>Select Ownership Type </option>
+            <option>Registered Owned</option>
+            <option>Private Owned (Under Deed of Sale)</option>
+            <option>Company Owned - Assigned Vehicle</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-3">
+          <label class="block text-xs text-gray-500 mb-1">ORCR <span class="text-red-500">*</span></label>
+          <input type="file" name="orFile[]" class="w-full border border-gray-300 rounded px-2 py-1 text-xs text-gray-900" />
+        </div>
+
+        <div class="sm:col-span-3">
+  <label class="block text-xs text-gray-500 mb-1">
+    Other Requirements <span class="text-red-500">*</span>
+    <span class="block text-[11px] text-gray-400 mt-1">
+      (For Deed of Sale: Upload notarized contract)<br />
+      (For Company Use: Upload company authorization letter)
+    </span>
+  </label>
+  <input type="file" name="otherReqFile[]" class="w-full border border-gray-300 rounded px-2 py-1 text-xs text-gray-900" />
+</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Vehicle Button -->
+  <div class="flex justify-end mt-4">
+    <button type="button" onclick="addVehicleInfo()" class="bg-[#0d9dbf] text-white text-sm px-4 py-2 rounded-md hover:bg-[#0b8ca9]">
+      Add Vehicle
+    </button>
+  </div>
+</fieldset>
+
+
+<h2 class="text-2xl font-semibold mb-4">Rules and Regulations</h2>
+
+    <div class="border border-gray-400 rounded p-4 max-h-48 overflow-y-auto mb-4 text-sm leading-relaxed">
+      <ol class="list-decimal pl-5 space-y-2">
+        <li>
+          Gate 2 is for the exclusive use with
+          <strong>AFPOVAI VALID</strong> stickers. Non-residents and all commercial vehicles
+          <strong>are NOT ALLOWED</strong> to use this gate.
+        </li>
+        <li>
+          Observe the following traffic &amp; parking rules:
+          <ol class="list-none pl-5 mt-1 space-y-1 text-sm">
+            <li>a. Use only the appropriate lanes at the entrance and exit gates. Overtaking in line is strictly prohibited.</li>
+            <li>b. Observe maximum speed of 40kph.</li>
+            <li>c. Avoid blowing of horn loudly and unnecessarily. Modified Mufflers are strictly prohibited.</li>
+            <li>d. Double parking is not allowed. No counter-directional parking.</li>
+            <li>e. No Parking for Service and Public Utility Vehicles along the streets. They should be parked  at designated parking areas approved by AFPOVAI.</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+
+    <label for="certifyCheckbox" class="inline-flex items-start space-x-2 font-semibold text-sm cursor-pointer">
+      <input type="checkbox" id="certifyCheckbox" class="mt-1" />
+      <span>
+        I hereby certify that I have read all the Rules and Regulations above; and I abide to follow them
+      </span>
+    </label>
+
+    <!-- Undertaking Section -->
+    <section id="undertakingSection" class="mt-10 border border-gray-400 rounded p-6 hidden">
+      <h3 class="text-xl font-bold mb-4">Applicant's Undertaking</h3>
+      <p class="mb-4 text-sm leading-relaxed">
+       I hereby declare that I am the registered owner or authorized representative of the vehicle/s being applied for a sticker. I certify that I have read and understood all the Rules and Regulations stated above and agree to abide by them. I understand that failure to comply may result in penalties or revocation of gate access privileges.<br><br>
+    Furthermore, I consent to the collection and processing of my personal data in accordance with Republic Act No. 10173, also known as the Data Privacy Act of 2012. I understand that the information provided in this application will be used solely for purposes related to the issuance and management of vehicle stickers within AFPOVAI and will be protected in accordance with applicable data privacy laws.
+      </p>
+      <div class="mb-6">
+        <label for="signature" class="block font-semibold mb-1">Signature:</label>
+        <input type="text" id="signature" placeholder="Type your full name here as signature"
+          class="w-full border border-gray-400 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+      <button id="submitBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-semibold disabled:opacity-50" disabled>
+        Submit
+      </button>
+    </section>
+  </div>
+
+  <script>
+    const checkbox = document.getElementById('certifyCheckbox');
+    const undertakingSection = document.getElementById('undertakingSection');
+    const signatureInput = document.getElementById('signature');
+    const submitBtn = document.getElementById('submitBtn');
+
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        undertakingSection.classList.remove('hidden');
+        signatureInput.value = '';
+        submitBtn.disabled = true;
+        signatureInput.focus();
+        // Scroll to the undertaking section smoothly
+        undertakingSection.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        undertakingSection.classList.add('hidden');
+        signatureInput.value = '';
+        submitBtn.disabled = true;
+      }
+    });
+
+    signatureInput.addEventListener('input', () => {
+      submitBtn.disabled = signatureInput.value.trim() === '';
+
+   submitBtn.addEventListener('click', () => {
+  if (signatureInput.value.trim() !== '') {
+    const requestId = 'N-HO-000001'; // Replace with dynamic generation if needed
+    window.location.href = `success.html?requestId=${requestId}`;
+  }
+});
+
+    });
+  </script>
+
+
+
+
+  <script>
+    function toggleDropdown() {
+      const menu = document.getElementById("dropdownMenu");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    window.addEventListener("click", function(e) {
+      const dropdown = document.getElementById("dropdownMenu");
+      const button = document.querySelector(".dropdown button");
+      if (!button.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = "none";
+      }
+    });
+
+    const residentRadios = document.querySelectorAll('.residentStatus');
+    const subCategory = document.getElementById('subCategory');
+
+    const residentOptions = [
+      "Homeowner", "Family Member", "Resident Relative", "Tenant",
+      "Caretaker", "Household helper", "Driver"
+    ];
+
+    const nonResidentOptions = [
+      "Employee inside AFPOVAI", "Passing thru", "Relative Visiting", "School"    ];
+
+    function updateCategoryOptions(value) {
+      subCategory.innerHTML = '<option value="" disabled selected>Select Subcategory</option>';
+      const options = value === 'Resident' ? residentOptions : nonResidentOptions;
+      options.forEach(option => {
+        const opt = document.createElement('option');
+        opt.value = option;
+        opt.textContent = option;
+        subCategory.appendChild(opt);
+      });
+      subCategory.disabled = false;
+    }
+
+    residentRadios.forEach(radio => {
+      radio.addEventListener('change', e => updateCategoryOptions(e.target.value));
+    });
+  </script>
+
+<script>
+  function addVehicleInfo() {
+    const container = document.getElementById('vehicleInfoContainer');
+    const firstVehicle = container.querySelector('.vehicle-info');
+    const clone = firstVehicle.cloneNode(true);
+
+    // Clear input and select fields
+    clone.querySelectorAll('input').forEach(input => {
+      input.type === 'file' ? (input.value = '') : (input.value = '');
+    });
+    clone.querySelectorAll('select').forEach(select => {
+      select.selectedIndex = 0;
+    });
+
+    // Add ❌ button only to cloned blocks
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.innerText = '✖';
+    closeButton.className = 'absolute top-2 right-2 text-red-600 text-sm';
+    closeButton.onclick = function () {
+      clone.remove();
+    };
+
+    clone.classList.add('relative');
+    clone.appendChild(closeButton);
+
+    container.appendChild(clone);
+  }
+</script>
+
+
+</body>
+</html>

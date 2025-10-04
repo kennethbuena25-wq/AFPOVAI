@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Security Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background-color: #003366;
+      color: white;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+    .header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background-color: white;
+      color: black;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+      min-width: 160px;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+      text-decoration: none;
+    }
+    .dropdown-menu a:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="al.png" alt="Logo" />
+      <a href="sd.html" class="logo-text" style="color: white; text-decoration: none;">AFPOVAI</a>
+    </div>
+
+    <!-- New Navigation Links -->
+    <nav class="flex space-x-6 text-white text-sm">
+      <a href="sle.html" class="hover:underline">LogBook Entries</a>
+    </nav>
+
+    <div class="dropdown relative">
+      <button onclick="toggleDropdown()" class="flex items-center text-white text-sm focus:outline-none">
+        <span>Cayanong, Moy</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div id="dropdownMenu" class="dropdown-menu">
+        <a href="#">Account Settings</a>
+        <a href="hp.html">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex flex-col items-center justify-center w-full min-h-screen p-6">
+    <div class="w-full max-w-4xl bg-white rounded-lg shadow-md p-6">
+      <header class="mb-8 text-center">
+        <h1 class="text-3xl font-semibold text-gray-800">Vehicle Logbook</h1>
+      </header>
+
+      <!-- Form -->
+      <form id="logbookForm" class="space-y-6">
+        <div>
+          <label for="plateNo" class="block text-gray-700 font-medium mb-1">Plate No.</label>
+          <input
+            type="text"
+            id="plateNo"
+            name="plateNo"
+            required
+            placeholder="Enter vehicle plate number"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="fullName" class="block text-gray-700 font-medium mb-1">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            required
+            placeholder="Enter full name"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="purpose" class="block text-gray-700 font-medium mb-1">Purpose</label>
+          <input
+            type="text"
+            id="purpose"
+            name="purpose"
+            required
+            placeholder="Enter purpose of visit"
+            class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- Gate input, read-only -->
+        <div>
+          <label for="gate" class="block text-gray-700 font-medium mb-1">Gate</label>
+          <input
+            type="text"
+            id="gate"
+            name="gate"
+            readonly
+            class="w-full border border-gray-300 rounded-md px-3 py-2 bg-gray-100 cursor-not-allowed"
+          />
+        </div>
+
+        <!-- Security Personnel input, read-only -->
+        <div>
+          <label for="securityPersonnel" class="block text-gray-700 font-medium mb-1">Security Personnel</label>
+          <input
+            type="text"
+            id="securityPersonnel"
+            name="securityPersonnel"
+            readonly
+            class="w-full border border-gray-300 rounded-md px-3 py-2 bg-gray-100 cursor-not-allowed"
+          />
+        </div>
+
+        <div>
+          <label for="dateTime" class="block text-gray-700 font-medium mb-1">Date and Time of Entry</label>
+          <input
+            type="datetime-local"
+            id="dateTime"
+            name="dateTime"
+            required
+            readonly
+            class="w-full border border-gray-300 rounded-md px-3 py-2 bg-gray-100"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition-colors flex items-center justify-center"
+        >
+          <i class="fas fa-plus mr-2"></i> Add Entry
+        </button>
+      </form>
+
+     
+    </div>
+  </main>
+
+  <!-- Script -->
+  <script>
+    const form = document.getElementById('logbookForm');
+    const tableBody = document.getElementById('entriesTableBody');
+    const dateTimeInput = document.getElementById('dateTime');
+
+    // Guard name from dropdown (hardcoded for now)
+    const guardName = "Cayanong, Moy";
+
+    // Map guards to gates
+    const guardGateMap = {
+      "Cayanong, Moy": "Gate 1",
+      // Add other guards and their gates here
+    };
+
+    function setCurrentDateTime() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      dateTimeInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    function setGateField() {
+      const gateInput = document.getElementById('gate');
+      gateInput.value = guardGateMap[guardName] || "Unknown Gate";
+    }
+
+    function setSecurityPersonnelField() {
+      const secInput = document.getElementById('securityPersonnel');
+      secInput.value = guardName;
+    }
+
+    // Load existing entries from localStorage and show on page load
+    function loadEntries() {
+      const existingEntries = JSON.parse(localStorage.getItem('logbookEntries')) || [];
+      existingEntries.forEach(entry => {
+        addEntryToTable(entry);
+      });
+    }
+
+    // Add a row in the table for an entry object
+    function addEntryToTable(entry) {
+      const row = document.createElement('tr');
+
+      const date = new Date(entry.dateTime);
+      const formatted = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+
+      row.innerHTML = `
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${entry.plateNo}</td>
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${entry.fullName}</td>
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${entry.purpose}</td>
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${entry.gate}</td>
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${formatted}</td>
+        <td class="border border-gray-300 px-4 py-2 text-gray-800">${entry.securityPersonnel}</td>
+      `;
+
+      tableBody.appendChild(row);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setCurrentDateTime();
+      setInterval(setCurrentDateTime, 60000);
+      setGateField();
+      setSecurityPersonnelField();
+      loadEntries();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const plateNo = form.plateNo.value.trim();
+      const fullName = form.fullName.value.trim();
+      const purpose = form.purpose.value.trim();
+      const dateTimeRaw = dateTimeInput.value;
+      const gate = form.gate.value;
+      const securityPersonnel = form.securityPersonnel.value;
+
+      if (!plateNo || !fullName || !purpose || !dateTimeRaw || !gate || !securityPersonnel) return;
+
+      const newEntry = { plateNo, fullName, purpose, dateTime: dateTimeRaw, gate, securityPersonnel };
+
+      // Save to localStorage
+      const existingEntries = JSON.parse(localStorage.getItem('logbookEntries')) || [];
+      existingEntries.push(newEntry);
+      localStorage.setItem('logbookEntries', JSON.stringify(existingEntries));
+
+      // Show the new entry in the table
+      addEntryToTable(newEntry);
+
+      form.reset();
+      setCurrentDateTime();
+      setGateField();
+      setSecurityPersonnelField();
+    });
+
+    // Dropdown Toggle
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdownMenu');
+      dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
